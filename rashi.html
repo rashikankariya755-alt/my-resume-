@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashi Kankariya - Interactive Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- TOP NAVIGATION BAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #0f172a; /* Dark Blue */
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover, .navbar a.active {
+            color: #38bdf8; /* Light blue accent */
+        }
+
+        /* --- MAIN LAYOUT CONTAINER --- */
+        .main-container {
+            display: flex;
+            margin-top: 60px; /* To prevent overlap with fixed navbar */
+            flex: 1;
+        }
+
+        /* --- LEFT SIDEBAR --- */
+        .sidebar {
+            width: 320px;
+            background-color: #1e293b; /* Medium Dark Blue */
+            color: #ffffff;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            bottom: 0;
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-img-placeholder {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-color: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 4px solid #38bdf8;
+            font-size: 3rem;
+            color: #94a3b8;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar .subtitle {
+            font-size: 0.9rem;
+            color: #38bdf8;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-info {
+            width: 100%;
+            border-top: 1px solid #334155;
+            padding-top: 1.5rem;
+            text-align: left;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .contact-item i {
+            margin-right: 12px;
+            color: #38bdf8;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item:hover {
+            color: #ffffff;
+        }
+
+        /* --- RIGHT MAIN CONTENT --- */
+        .content-area {
+            margin-left: 320px; /* Matches sidebar width */
+            padding: 3rem 4rem;
+            width: calc(100% - 320px);
+        }
+
+        section {
+            padding: 2rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            scroll-margin-top: 80px; /* Offset for smooth scroll positioning */
+        }
+
+        section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: #38bdf8;
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        /* Objective Box */
+        .objective-text {
+            font-size: 1.05rem;
+            color: #475569;
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-left: 4px solid #0f172a;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Timeline Cards (Education & Experience) */
+        .timeline-item {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .timeline-org {
+            font-size: 1rem;
+            color: #475569;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .timeline-bullets {
+            list-style-type: none;
+        }
+
+        .timeline-bullets li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .timeline-bullets li::before {
+            content: "•";
+            color: #38bdf8;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* --- INTERACTIVE SKILLS SECTION --- */
+        .filter-buttons {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background-color: #e2e8f0;
+            border: none;
+            color: #334155;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        .filter-btn.active {
+            background-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .skill-badge {
+            background-color: #ffffff;
+            color: #334155;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        /* Animation class for filter effect */
+        .skill-badge.hidden {
+            display: none;
+        }
+
+        .level-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .level-advanced { background-color: #10b981; } /* Green */
+        .level-intermediate { background-color: #f59e0b; } /* Orange */
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 900px) {
+            .navbar {
+                justify-content: center;
+                padding: 0 1rem;
+            }
+            .navbar a {
+                margin: 0 0.75rem;
+                font-size: 0.85rem;
+            }
+            .main-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                position: relative;
+                top: 0;
+                box-shadow: none;
+                padding: 2rem 1.5rem;
+            }
+            .content-area {
+                margin-left: 0;
+                width: 100%;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#about" class="nav-link active">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+    </nav>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <div class="profile-img-placeholder">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h1>Rashi Kankariya</h1>
+            <div class="subtitle">CA Intermediate Qualified</div>
+            
+            <div class="contact-info">
+                <a href="tel:+919929762101" class="contact-item">
+                    <i class="fa-solid fa-phone"></i> +91 9929762101
+                </a>
+                <a href="mailto:rashikankariya755@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> rashikankariya755@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/rashikankariya" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-linkedin"></i> linkedin.com/in/rashikankariya
+                </a>
+                <div class="contact-item">
+                    <i class="fa-solid fa-location-dot"></i> Jodhpur, Rajasthan, India
+                </div>
+                <div class="contact-item" style="margin-top: 1.5rem; border-top: 1px solid #334155; padding-top: 1rem;">
+                    <span style="font-size: 0.8rem; color: #94a3b8; font-style: italic;">
+                        Languages: English, Hindi
+                    </span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            
+            <section id="about">
+                <h2 class="section-title">Career Objective</h2>
+                <div class="objective-text">
+                    Motivated and detail-oriented graduate seeking an entry-level position where I can apply my academic knowledge, develop professional skills, and contribute to the organization’s growth while building a long-term career.
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2 class="section-title">Professional Training</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Articleship Trainee</div>
+                            <div class="timeline-org">Chandak and Tapparia</div>
+                        </div>
+                        <span class="timeline-date">Practical Training</span>
+                    </div>
+                    <ul class="timeline-bullets">
+                        <li>Assisted in accounting and financial-related assignments.</li>
+                        <li>Gained valuable exposure to auditing, taxation, and corporate compliance work.</li>
+                        <li>Managed structured financial documentation and professional client communication.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Mandatory ICAI Certifications</div>
+                            <div class="timeline-org">Institute of Chartered Accountants of India</div>
+                        </div>
+                    </div>
+                    <ul class="timeline-bullets">
+                        <li>Successfully completed Management and Communication Skills (MCS) Training.</li>
+                        <li>Successfully completed Advanced Information Technology Training (Advanced ITT).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2 class="section-title">Education</h2>
+                
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">CA Intermediate</div>
+                            <div class="timeline-org">Institute of Chartered Accountants of India</div>
+                        </div>
+                        <span class="timeline-date">Qualified</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Bachelor of Commerce (B.Com)</div>
+                            <div class="timeline-org">Accounting Honours</div>
+                        </div>
+                        <span class="timeline-date">Graduated 2023</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div>
+                            <div class="timeline-title">Class XII (Senior Secondary)</div>
+                            <div class="timeline-org">Commerce Stream</div>
+                        </div>
+                        <span class="timeline-date">Score: 92.6%</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2 class="section-title">Skills & Strengths</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterSkills('all')">All</button>
+                    <button class="filter-btn" onclick="filterSkills('advanced')">Advanced</button>
+                    <button class="filter-btn" onclick="filterSkills('intermediate')">Intermediate</button>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-badge" data-level="advanced">
+                        <span class="level-dot level-advanced"></span> Accounting Fundamentals
+                    </div>
+                    <div class="skill-badge" data-level="advanced">
+                        <span class="level-dot level-advanced"></span> Attention to Detail
+                    </div>
+                    <div class="skill-badge" data-level="advanced">
+                        <span class="level-dot level-advanced"></span> Responsible & Disciplined
+                    </div>
+                    <div class="skill-badge" data-level="advanced">
+                        <span class="level-dot level-advanced"></span> Strong Work Ethics
+                    </div>
+                    <div class="skill-badge" data-level="advanced">
+                        <span class="level-dot level-advanced"></span> Quick Learner
+                    </div>
+
+                    <div class="skill-badge" data-level="intermediate">
+                        <span class="level-dot level-intermediate"></span> Communication Skills
+                    </div>
+                    <div class="skill-badge" data-level="intermediate">
+                        <span class="level-dot level-intermediate"></span> Teamwork & Coordination
+                    </div>
+                    <div class="skill-badge" data-level="intermediate">
+                        <span class="level-dot level-intermediate"></span> MS Office Basics
+                    </div>
+                    <div class="skill-badge" data-level="intermediate">
+                        <span class="level-dot level-intermediate"></span> Time Management
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Skills Filtering Logic
+        function filterSkills(level) {
+            // Update active button state
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter items
+            const badges = document.querySelectorAll('.skill-badge');
+            badges.forEach(badge => {
+                if (level === 'all') {
+                    badge.classList.remove('hidden');
+                } else {
+                    if (badge.getAttribute('data-level') === level) {
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+            });
+        }
+
+        // Active Navigation Highlight on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 120)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
